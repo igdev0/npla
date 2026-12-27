@@ -2,6 +2,7 @@ import {betterAuth} from "better-auth";
 import {drizzleAdapter} from "@better-auth/drizzle-adapter/relations-v2";
 import db from "../db";
 import env from "@/lib/env";
+import {admin, organization} from "better-auth/plugins";
 
 const auth = betterAuth({
     emailAndPassword: {
@@ -22,6 +23,12 @@ const auth = betterAuth({
     database: drizzleAdapter(db, {
         provider: "pg",
     }),
+    plugins: [
+        admin(),
+        organization({
+            allowUserToCreateOrganization: true,
+        })
+    ]
 });
 
 export default auth;
