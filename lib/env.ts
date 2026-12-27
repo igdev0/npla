@@ -5,12 +5,20 @@ import nextEnv from "@next/env"
 nextEnv.loadEnvConfig(process.cwd());
 const env = createEnv({
     server: {
-        PG_DATABASE_URL: z.url()
+        PG_DATABASE_URL: z.url(),
+        GITHUB_CLIENT_ID: z.string(),
+        GITHUB_CLIENT_SECRET: z.string(),
+        GOOGLE_CLIENT_ID: z.string(),
+        GOOGLE_CLIENT_SECRET: z.string(),
     },
     client: {
         NEXT_PUBLIC_APP_DOMAIN: z.string(),
     },
     runtimeEnv: {
+        GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
+        GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
+        GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
+        GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
         NEXT_PUBLIC_APP_DOMAIN: process.env.NEXT_PUBLIC_APP_DOMAIN,
         PG_DATABASE_URL: process.env.PG_DATABASE_URL,
     },
