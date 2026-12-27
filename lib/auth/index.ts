@@ -3,7 +3,7 @@ import {drizzleAdapter} from "@better-auth/drizzle-adapter/relations-v2";
 import db from "../db";
 import env from "@/lib/env";
 
-export const auth = betterAuth({
+const auth = betterAuth({
     emailAndPassword: {
         enabled: true,
         autoSignIn: true,
@@ -23,3 +23,5 @@ export const auth = betterAuth({
         provider: "pg",
     }),
 });
+
+export default auth;
