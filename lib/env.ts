@@ -1,6 +1,8 @@
 import {createEnv} from "@t3-oss/env-nextjs";
 import {z} from 'zod'
+import nextEnv from "@next/env"
 
+nextEnv.loadEnvConfig(process.cwd());
 const env = createEnv({
     server: {
         PG_DATABASE_URL: z.url()
