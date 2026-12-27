@@ -20,6 +20,6 @@ export const auth = betterAuth({
         },
     },
     database: drizzleAdapter(db, {
-        provider: "pg", // or "pg" or "mysql"
+        provider: "pg",
     }),
 });
