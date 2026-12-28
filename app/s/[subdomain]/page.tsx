@@ -1,11 +1,11 @@
-"use client";
+"use client"
 import {useParams} from "next/navigation";
 
 export default function SubDomainPage() {
-    const params = useParams<{subdomain: string}>();
+    const {subdomain} = useParams<{subdomain: string}>();
     return (
         <div>
-            <h1>Hello from {params.subdomain}</h1>
+            <h1>Hello from {subdomain}</h1>
         </div>
     )
 }
