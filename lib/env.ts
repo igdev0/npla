@@ -12,14 +12,14 @@ const env = createEnv({
         GOOGLE_CLIENT_SECRET: z.string(),
     },
     client: {
-        NEXT_PUBLIC_APP_DOMAIN: z.string(),
+        NEXT_PUBLIC_ROOT_DOMAIN: z.string(),
     },
     runtimeEnv: {
         GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
         GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
         GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
         GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
-        NEXT_PUBLIC_APP_DOMAIN: process.env.NEXT_PUBLIC_APP_DOMAIN,
+        NEXT_PUBLIC_ROOT_DOMAIN: process.env.NEXT_PUBLIC_ROOT_DOMAIN,
         PG_DATABASE_URL: process.env.PG_DATABASE_URL,
     },
 
