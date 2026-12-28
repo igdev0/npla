@@ -23,7 +23,7 @@ function extractSubdomain(request: NextRequest): string | null {
     }
 
     // Production environment
-    const rootDomainFormatted = rootDomain.split(':')[0];
+    const [rootDomainFormatted] = rootDomain.split(':');
 
     // Handle preview deployment URLs (tenant---branch-name.vercel.app)
     if (hostname.includes('---') && hostname.endsWith('.vercel.app')) {
