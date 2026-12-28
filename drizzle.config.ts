@@ -6,6 +6,6 @@ export default defineConfig({
     dialect: 'postgresql',
     schema: "./lib/db/schema/*.ts",
     dbCredentials: {
-        url: env.PG_DATABASE_URL,
+        url: env.DATABASE_URL,
     },
 });
