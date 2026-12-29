@@ -46,7 +46,7 @@ export async function proxy(request: NextRequest) {
 
     if (subdomain) {
         if(['auth', 'app'].includes(subdomain)) {
-            return NextResponse.rewrite(new URL(`/${subdomain}`, request.url))
+            return NextResponse.rewrite(new URL(`/${subdomain}${pathname}`, request.url))
         }
 
         // Block access to admin page from subdomains
