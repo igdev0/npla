@@ -1,5 +1,5 @@
 import {NextRequest, NextResponse} from "next/server";
-import {rootDomain} from "@/lib/utils";
+import {rootDomain} from "@/lib/vars";
 
 function extractSubdomain(request: NextRequest): string | null {
     const url = request.url;
@@ -47,7 +47,12 @@ export async function proxy(request: NextRequest) {
     if (subdomain) {
 
         if(['auth', 'app'].includes(subdomain)) {
-            return NextResponse.rewrite(new URL(`/${subdomain}${pathname}`, request.url))
+            let defaultPathname = pathname;
+            if(!(defaultPathname.length-1) && subdomain === 'auth') {
+                defaultPathname = '/sign-in'
+            }
+
+            return NextResponse.rewrite(new URL(`/${subdomain}${defaultPathname}`, request.url))
         }
 
         // Block access to admin page from subdomains
