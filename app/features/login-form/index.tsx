@@ -25,12 +25,14 @@ export default function LoginForm() {
             <Field name="rememberMe">
                 <FieldLabel><Checkbox><CheckboxIndicator/></Checkbox> Remember me</FieldLabel>
             </Field>
-            <Button className="w-fit" type="submit">
-                Login
-            </Button>
-            <Button render={<Link href={createHref("/auth/sign-up")}/> } className="w-fit" type="submit">
-                Sign Up
-            </Button>
+            <div data-slot="button-group">
+                <Button type="submit">
+                    Login
+                </Button>
+                <Button render={<Link href={createHref("/auth/sign-up")}/>} type="submit">
+                    Sign Up
+                </Button>
+            </div>
         </form>
     )
 }
