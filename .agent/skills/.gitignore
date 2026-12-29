@@ -1,4 +1,5 @@
 # pnpm
+/better-auth-ui-core
 /drizzle
 /pnpm-@ui-sdk+core-ui-sdk
 # pnpm end

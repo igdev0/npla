@@ -1,6 +1,8 @@
 allowBuilds:
   esbuild: true
 permissions:
+  '@better-auth-ui/core':
+    skills: true
   '@ui-sdk/core':
     skills: true
   drizzle-kit:

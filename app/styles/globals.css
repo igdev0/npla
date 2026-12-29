@@ -2,3 +2,8 @@
 @import "tailwindcss";
 @import "@ui-sdk/core/web.css" layer(components);
 @import "./utils.css";
+
+
+:root {
+    --ui-font-size: 16px;
+}

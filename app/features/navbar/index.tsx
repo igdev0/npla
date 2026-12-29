@@ -5,15 +5,14 @@ import {
 } from "@ui-sdk/react/navigation-menu";
 import Link from "next/link";
 import {createHref} from "@/lib/utils";
-import {NavigationBrandLink} from "@/lib/ui/brand/parts";
 
 export default function Navbar() {
     return (
         <NavigationMenu className="flex justify-between p-3">
             <div className="container">
-                <NavigationBrandLink className="no-underline">
-                    Npla
-                </NavigationBrandLink>
+                <Link href={createHref("/home")}>
+                    <strong>N</strong>pla
+                </Link>
                 <NavigationMenuList>
                     <NavigationMenuItem>
                         <NavigationMenuLink render={<Link href={createHref("auth/sign-up")}/>}>

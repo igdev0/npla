@@ -8,5 +8,5 @@ export const rootDomain = env.NEXT_PUBLIC_ROOT_DOMAIN;
 export function createHref(path: string) {
     const [subdomain, ...rest] = path.split("/");
     const p = rest.join("/");
-    return `${protocol}://${subdomain}.${rootDomain}/${p}`
+    return `${protocol}://${subdomain? subdomain+'.' : ''}${rootDomain}/${p}`
 }
