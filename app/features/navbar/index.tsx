@@ -1,3 +1,4 @@
+"use client";
 import {
     NavigationMenu,
     NavigationMenuItem,
@@ -7,6 +8,7 @@ import Link from "next/link";
 import {createHref} from "@/lib/utils";
 
 export default function Navbar() {
+
     return (
         <NavigationMenu className="flex justify-between p-3">
             <div className="container">
@@ -14,6 +16,16 @@ export default function Navbar() {
                     <strong>N</strong>pla
                 </Link>
                 <NavigationMenuList>
+                    <NavigationMenuItem>
+                        <NavigationMenuLink render={<Link href={createHref("/about")}/>}>
+                            About
+                        </NavigationMenuLink>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem>
+                        <NavigationMenuLink render={<Link href={createHref("/pricing")}/>}>
+                            Pricing
+                        </NavigationMenuLink>
+                    </NavigationMenuItem>
                     <NavigationMenuItem>
                         <NavigationMenuLink render={<Link href={createHref("auth/sign-up")}/>}>
                             Sign Up
