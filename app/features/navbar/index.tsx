@@ -5,11 +5,15 @@ import {
 } from "@ui-sdk/react/navigation-menu";
 import Link from "next/link";
 import {createHref} from "@/lib/utils";
+import {NavigationBrandLink} from "@/lib/ui/brand/parts";
 
 export default function Navbar() {
     return (
         <NavigationMenu>
-            <NavigationMenuList className="gap-3">
+            <NavigationBrandLink>
+                Npla
+            </NavigationBrandLink>
+            <NavigationMenuList>
                 <NavigationMenuItem>
                     <NavigationMenuLink render={<Link href={createHref("auth/sign-up")}/>}>
                         Sign Up
