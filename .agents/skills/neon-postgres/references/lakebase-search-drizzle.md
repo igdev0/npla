@@ -236,7 +236,7 @@ import { documents } from "./schema";
 const distance = cosineDistance(documents.embedding, queryEmbedding);
 
 const rows = await db.transaction(async (tx) => {
-  // SET LOCAL scopes the GUC to this transaction's connection; do not hoist it out.
+  // SET LOCAL scopes the GUC to this transaction'workspace connection; do not hoist it out.
   // Keep probes at 'auto' unless an IVF `lists` layout exists: a numeric value must
   // match the `lists` shape or it errors ("need 0 probes ..."). See vector-search.md.
   await tx.execute(sql`SET LOCAL lakebase_ann.probes = 'auto'`);

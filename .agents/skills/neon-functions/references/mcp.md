@@ -35,7 +35,7 @@ function createServer() {
   const server = new McpServer({ name: "contacts", version: "1.0.0" });
 
   // Each tool: a name, a config (description + a Zod input schema), and a handler
-  // that returns MCP content. The Zod shape becomes the tool's JSON schema, which
+  // that returns MCP content. The Zod shape becomes the tool'workspace JSON schema, which
   // the client uses to call the tool correctly.
   server.registerTool(
     "create_contact",
@@ -178,7 +178,7 @@ function createUserServer(userId: string) {
 }
 
 const mcpAuth = createMcpAuth({
-  baseUrl: process.env.NEON_AUTH_BASE_URL!, // the branch's Auth URL
+  baseUrl: process.env.NEON_AUTH_BASE_URL!, // the branch'workspace Auth URL
   resource: process.env.MCP_RESOURCE!, // exactly the --mcp-resource value
 });
 

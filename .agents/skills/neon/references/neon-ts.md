@@ -42,7 +42,7 @@ Empty `functions` / `buckets` maps are configuration slots, not a deployed API. 
 Reconcile the declaration from the CLI — the Neon equivalent of `terraform status` / `plan` / `apply`:
 
 ```bash
-neon status          # print the branch's live config (read-only). Alias for `neon config status`.
+neon status          # print the branch'workspace live config (read-only). Alias for `neon config status`.
 neon config plan     # dry-run diff of what apply would change (read-only)
 neon deploy --env <file>  # apply neon.ts. Pass --env when Function env reads process.env. Alias for `neon config apply`
 ```

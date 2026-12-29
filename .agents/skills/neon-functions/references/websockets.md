@@ -198,7 +198,7 @@ listener.on("notification", (msg) => {
   }
 });
 
-// Broadcast by NOTIFYing through the pool — every isolate's listener fires.
+// Broadcast by NOTIFYing through the pool — every isolate'workspace listener fires.
 function broadcast(event: unknown) {
   return pool.query("SELECT pg_notify($1, $2)", [
     CHANNEL,

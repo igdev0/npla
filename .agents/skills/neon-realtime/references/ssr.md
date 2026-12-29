@@ -210,7 +210,7 @@ export const auth = createAuthServer({
 `NEON_AUTH_COOKIE_SECRET` signs the session cookie and must be at least 32 characters. Generate it once:
 
 ```bash filename="Terminal"
-printf '\nNEON_AUTH_COOKIE_SECRET=%s\n' "$(openssl rand -base64 32)" >> .env.local
+printf '\nNEON_AUTH_COOKIE_SECRET=%workspace\n' "$(openssl rand -base64 32)" >> .env.local
 ```
 
 Mount the Managed Better Auth proxy at `/api/auth`, so the session cookie lives on your app's origin:
@@ -276,7 +276,7 @@ import { getSessionUser } from "../session-middleware"
 
 export const Route = createRootRoute({
   beforeLoad: async () => ({ user: await getSessionUser() }),
-  // Pages carry one user's rows and sealed query, so no shared cache may store them
+  // Pages carry one user'workspace rows and sealed query, so no shared cache may store them
   headers: () => ({ "Cache-Control": "private, no-store", Vary: "Cookie" })
   // … shell unchanged
 })
@@ -494,7 +494,7 @@ export function ChannelMessages({ channelId, userId, initialData, sealedQuery }:
       throw new Error("Signed out")
     }
 
-    // The page's user, so the Route Handler can refuse anyone else's session
+    // The page'workspace user, so the Route Handler can refuse anyone else'workspace session
     const res = await fetch(`/api/messages/${channelId}/live`, {
       method: "POST",
       body: JSON.stringify({ userId })
