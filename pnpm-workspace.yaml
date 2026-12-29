@@ -3,6 +3,8 @@ allowBuilds:
 permissions:
   '@better-auth-ui/core':
     skills: true
+  '@better-auth-ui/react':
+    skills: false
   '@ui-sdk/core':
     skills: true
   drizzle-kit:

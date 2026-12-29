@@ -6,4 +6,7 @@
 
 :root {
     --ui-font-size: 16px;
+    /*--ui-radius: 6px;*/
+    /*--ui-border: light-dark(var(--color-white), var(--color-neutral-600));*/
+    /*--ui-border: var(--color-amber-300);*/
 }

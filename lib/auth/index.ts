@@ -2,6 +2,8 @@ import {betterAuth} from "better-auth";
 import {drizzleAdapter} from "@better-auth/drizzle-adapter/relations-v2";
 import db from "../db";
 import env from "@/lib/env";
+
+import * as authSchema from "@/lib/db/schema/auth"
 import {admin, organization} from "better-auth/plugins";
 
 const auth = betterAuth({
@@ -22,7 +24,12 @@ const auth = betterAuth({
     },
     database: drizzleAdapter(db, {
         provider: "pg",
+        schema: authSchema
     }),
+    trustedOrigins: [
+        'http://auth.localhost:3000',
+        'http://localhost:3000',
+    ],
     plugins: [
         admin(),
         organization({

@@ -1,6 +1,6 @@
-import {drizzle, NeonHttpClient} from 'drizzle-orm/postgres/neon-http';
+import {drizzle} from 'drizzle-orm/node-postgres';
+import env from "@/lib/env";
 
-const client = new NeonHttpClient(process.env.DATABASE_URL!);
-const db = drizzle({client})
+const db = drizzle(env.DATABASE_URL)
 
 export default db;
