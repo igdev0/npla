@@ -1,0 +1,10 @@
+
+@layer utilities {
+    .container {
+        max-width: var(--container-7xl);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+}

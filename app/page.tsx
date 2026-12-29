@@ -1,7 +1,9 @@
+import Navbar from "@/app/features/navbar";
+
 export default function Home() {
     return (
-        <div>
-
-        </div>
+        <main>
+            <Navbar/>
+        </main>
     );
 }

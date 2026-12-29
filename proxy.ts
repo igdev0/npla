@@ -45,6 +45,7 @@ export async function proxy(request: NextRequest) {
     const subdomain = extractSubdomain(request);
 
     if (subdomain) {
+
         if(['auth', 'app'].includes(subdomain)) {
             return NextResponse.rewrite(new URL(`/${subdomain}${pathname}`, request.url))
         }

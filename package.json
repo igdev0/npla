@@ -13,6 +13,7 @@
     "db:push": "npx drizzle-kit push"
   },
   "dependencies": {
+    "@better-auth-ui/core": "^1.7.37",
     "@better-auth/drizzle-adapter": "^1.7.32",
     "@neondatabase/serverless": "^1.2.2",
     "@next/env": "^16.5.3",
