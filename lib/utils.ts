@@ -1,19 +1,9 @@
-export function createHref(path: string) {
-    // Keep this helper safe to import from both client and server modules.
-    // Only public, statically inlined environment values belong in this module.
-    const protocol = process.env.NODE_ENV === "production" ? "https" : "http";
-    const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN;
+import env from "@/lib/env";
 
-    if (!rootDomain) {
-        throw new Error("NEXT_PUBLIC_ROOT_DOMAIN must be set to create an href");
-    }
+export const PROTOCOL = env.NEXT_PUBLIC_NODE_ENV === 'development' ? "http" : "https";
 
-    // A leading slash means a route on the root domain. Without one, the first
-    // segment is treated as a subdomain (for example, "auth/sign-in").
-    const isRootDomainPath = path.startsWith("/");
-    const [firstSegment, ...rest] = path.split("/");
-    const subdomain = isRootDomainPath ? "" : firstSegment;
-    const route = isRootDomainPath ? path.slice(1) : rest.join("/");
-
-    return `${protocol}://${subdomain ? `${subdomain}.` : ""}${rootDomain}/${route}`;
+export function buildUrl(subdomain: string | null, path = "/"): string {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    const host = subdomain ? `${subdomain}.${env.NEXT_PUBLIC_ROOT_DOMAIN}` : env.NEXT_PUBLIC_ROOT_DOMAIN;
+    return `${PROTOCOL}://${host}${normalizedPath}`;
 }

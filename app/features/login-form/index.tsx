@@ -1,21 +1,31 @@
-
 "use client"
 import {Field, FieldDescription, FieldLabel} from "@ui-sdk/react/field";
 import {Input} from "@ui-sdk/react/input";
 import {Button} from "@ui-sdk/react/button";
 import {Checkbox, CheckboxIndicator} from "@ui-sdk/react/checkbox";
 import Link from "next/link";
-import {createHref} from "@/lib/utils";
-import {useSignInSocial} from "@better-auth-ui/react";
+import {useSession, useSignInSocial} from "@better-auth-ui/react";
 import {authClient} from "@/lib/auth/client";
 import useLoginForm from "@/app/features/login-form/use-login-form";
 import {Panel, PanelDescription, PanelTitle} from "@/lib/ui/panel/parts";
 import {PasswordInput, PasswordInputControl, PasswordInputToggle} from "@ui-sdk/react/password-input";
 import {EyeIcon, EyeOffIcon} from "lucide-react";
+import {permanentRedirect} from "next/navigation";
+import {urls} from "@/lib/urls";
 
 export default function LoginForm() {
     const loginForm = useLoginForm();
-    const signInSocial = useSignInSocial(authClient);
+    const session = useSession(authClient);
+    const signInSocial = useSignInSocial(authClient, {
+        async onSuccess(event) {
+            const {data} = await session.refetch();
+
+            if (event.redirect) {
+                const href = urls.tenant(data?.user.name ?? "");
+                permanentRedirect(href, "replace")
+            }
+        }
+    });
 
     return (
         <form className="w-full max-w-100 flex flex-col gap-3" onSubmit={loginForm.onSubmit}>
@@ -44,9 +54,9 @@ export default function LoginForm() {
                     <PasswordInputToggle aria-label="Show password">
                         {(state) =>
                             state.visible ? (
-                                <EyeOffIcon aria-hidden="true" />
+                                <EyeOffIcon aria-hidden="true"/>
                             ) : (
-                                <EyeIcon aria-hidden="true" />
+                                <EyeIcon aria-hidden="true"/>
                             )
                         }
                     </PasswordInputToggle>
@@ -60,12 +70,12 @@ export default function LoginForm() {
                 <Button type="submit">
                     Login
                 </Button>
-                <Button render={<Link href={createHref("/auth/sign-up")}/>} type="submit">
+                <Button render={<Link href={urls.auth("/sign-up")}/>} type="submit">
                     Sign Up
                 </Button>
             </div>
             <p className="text-(--ui-muted-foreground) text-center mt-6">Forgot your password? <Link
-                href={createHref("/auth/reset-password")}>Reset password</Link></p>
+                href={urls.auth("/reset-password")}>Reset password</Link></p>
             <p className="text-(--ui-muted-foreground) text-center">Or</p>
             <Button type="button" onClick={() => signInSocial.mutateAsync({provider: "google"})}>
                 Sign in with Google
