@@ -16,7 +16,7 @@ export default defineConfig({
   functions: {
     imagegen: {
       name: "AI SDK image agent",
-      source: "src/index.ts",
+      source: "src/auth.ts",
     },
   },
 });

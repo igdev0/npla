@@ -59,7 +59,7 @@ export { Sentry };
 ```
 
 ```typescript
-// src/index.ts
+// src/auth.ts
 import "./instrument"; // MUST be the first import, before the framework/agent
 import { Sentry } from "./instrument";
 import { attachDatabasePool } from "@neon/functions";
@@ -87,7 +87,7 @@ attachDatabasePool(pool, {
 The DSN is your own secret, so set it per-deployment (see [Environment Variables](environment-variables.md#environment-variables)). Either pass it on deploy:
 
 ```bash
-neon functions deploy <slug> --src src/index.ts \
+neon functions deploy <slug> --src src/auth.ts \
   --env "SENTRY_DSN=https://…@…ingest.us.sentry.io/…" \
   --env "SENTRY_RELEASE=$(git rev-parse --short HEAD)" \
   --env "SENTRY_TRACES_SAMPLE_RATE=1"

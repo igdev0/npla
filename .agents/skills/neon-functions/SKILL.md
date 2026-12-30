@@ -67,7 +67,7 @@ export default defineConfig({
     todos: {
       // slug: ^[a-z0-9]{1,20}$ — lowercase letters/digits, no hyphens
       name: "todo api", // display label only
-      source: "src/index.ts", // entry file, relative to neon.ts
+      source: "src/auth.ts", // entry file, relative to neon.ts
     },
   },
 });
@@ -78,7 +78,7 @@ The slug is the function's permanent identity (it appears in the invocation URL 
 Default-export a handler that takes a `Request` and returns a `Response` or a promise of one, or an object with a `fetch` method. This Hono example uses the branch's Postgres database and assumes a `todos` table. Add authentication and per-user authorization before deploying it with private data.
 
 ```typescript
-// src/index.ts
+// src/auth.ts
 import { Hono } from "hono";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
@@ -117,7 +117,7 @@ neon deploy --env <file>   # preferred full deploy from neon.ts; --env is the fi
 
 Keep `.env` or `.env.local` up to date with every key under `functions.*.env`. `neon env pull` writes Neon-managed vars only; add Function secrets to that file, then pass it as `--env`. `neon deploy --env <file>` loads that file into `process.env` each time, then uploads the declared values. Declare each secret as `{ value: process.env.X, required: true }` (see [Environment Variables](#environment-variables)): an unset required value fails `neon deploy` and `neon dev` before anything changes, and never fails an import of `neon.ts`. Never coerce a missing value to `""` (that uploads `""` and deletes the live key); an empty assignment (`KEY=`) counts as unset.
 
-To deploy a single function without applying `neon.ts`: `neon functions deploy <slug> --src src/index.ts` (`--src` takes either the entry file or a directory containing `index.ts`, `index.mjs`, or `index.js`). That command's `--env` is `KEY=VALUE` (repeatable), not a file path. Use it for a targeted env update. Retrieve the public URL with `neon functions get <slug>` (the `invocation_url` field, of the form `https://<branch_id>-<slug>.compute.<cell>.us-east-2.aws.neon.tech`). Manage with `neon functions list|get|delete`.
+To deploy a single function without applying `neon.ts`: `neon functions deploy <slug> --src src/index.ts` (`--src` takes either the entry file or a directory containing `auth.ts`, `index.mjs`, or `index.js`). That command's `--env` is `KEY=VALUE` (repeatable), not a file path. Use it for a targeted env update. Retrieve the public URL with `neon functions get <slug>` (the `invocation_url` field, of the form `https://<branch_id>-<slug>.compute.<cell>.us-east-2.aws.neon.tech`). Manage with `neon functions list|get|delete`.
 
 When `neon checkout` _creates_ a new branch and a `neon.ts` is present, it applies the policy automatically. Pass `--env <file>` on that create so Function env that reads `process.env` resolves (`neon checkout feat --create --env .env.local`). Existing process env wins over the file. Checking out an existing branch never reconciles it — apply config changes with `neon deploy --env <file>` (add `--update-existing` only after reviewing those changes).
 

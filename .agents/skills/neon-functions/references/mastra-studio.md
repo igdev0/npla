@@ -27,7 +27,7 @@ The `MastraPlatformExporter` (from `@mastra/observability`) sends traces to a Ma
 Gotcha: `Observability` requires **at least one exporter** — passing an empty `exporters` array throws `OBSERVABILITY_INVALID_INSTANCE_CONFIG`. So omit the `observability` option entirely until the platform creds are present, keeping the app runnable before the Mastra project exists (and in local dev).
 
 ```typescript
-// src/mastra/index.ts
+// src/mastra/auth.ts
 import { Mastra } from "@mastra/core/mastra";
 import { Observability, MastraPlatformExporter } from "@mastra/observability";
 import { pricingAgent } from "./agents/pricing";
@@ -102,7 +102,7 @@ Neon-injected vars (`DATABASE_URL`, AI Gateway `NEON_AI_GATEWAY_*`) are automati
 functions: {
   myapp: {
     name: "my app",
-    source: "src/index.ts",
+    source: "src/auth.ts",
     env: {
       MASTRA_PROJECT_ID: { value: process.env.MASTRA_PROJECT_ID, required: true },
       MASTRA_PLATFORM_ACCESS_TOKEN: {

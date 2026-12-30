@@ -16,7 +16,7 @@ npm install -D @types/pg @types/node
 SDK 1.30.0 is the first version that sends SSE keep-alives, so pin at least that.
 
 ```typescript
-// src/index.ts
+// src/auth.ts
 import { Hono } from "hono";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";

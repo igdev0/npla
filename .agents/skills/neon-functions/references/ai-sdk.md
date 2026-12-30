@@ -18,7 +18,7 @@ export default defineConfig({
   aiGateway: true,
   buckets: { images: {} },
   functions: {
-    agent: { name: "ai agent", source: "src/index.ts" },
+    agent: { name: "ai agent", source: "src/auth.ts" },
   },
 });
 ```
@@ -28,7 +28,7 @@ export default defineConfig({
 The function's default export is a web-standard request handler. The `@neon/ai-sdk-provider` reads the injected gateway credentials automatically, so `neon("<model-id>")` is all the model config you need — it routes each model to the right dialect (Anthropic → Messages, OpenAI/Codex → Responses, everything else → MLflow). Return `result.toUIMessageStreamResponse()` so the AI SDK's `useChat` hooks can consume the stream:
 
 ```typescript
-// src/index.ts
+// src/auth.ts
 import { neon } from "@neon/ai-sdk-provider";
 import { attachDatabasePool } from "@neon/functions";
 import { streamText, tool, stepCountIs, type ModelMessage } from "ai";

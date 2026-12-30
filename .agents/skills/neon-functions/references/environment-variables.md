@@ -25,7 +25,7 @@ Object storage (`AWS_*`) and AI Gateway (`NEON_AI_GATEWAY_*`) vars are also inje
 functions: {
   todos: {
     name: "todo api",
-    source: "src/index.ts",
+    source: "src/auth.ts",
     env: {
       RESEND_API_KEY: { value: process.env.RESEND_API_KEY, required: true },
       SENTRY_DSN: { value: process.env.SENTRY_DSN, required: "default-branch" },

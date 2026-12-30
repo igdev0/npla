@@ -16,7 +16,7 @@ Per-branch deploy tuning (e.g. `runtime`) lives in the `branch` closure, keyed b
 
 ```typescript
 export default defineConfig({
-  functions: { todos: { name: "todo api", source: "src/index.ts" } },
+  functions: { todos: { name: "todo api", source: "src/auth.ts" } },
   branch: (branch) => ({
     functions: { todos: { runtime: "nodejs24" } },
   }),

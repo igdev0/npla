@@ -9,7 +9,7 @@ Reach for SSE over WebSockets when you only need server → client updates (live
 Export a request handler that returns a `ReadableStream` and write `data:` frames into it:
 
 ```typescript
-// src/index.ts
+// src/auth.ts
 const encoder = new TextEncoder();
 
 export default function handler(request: Request): Response {
@@ -50,7 +50,7 @@ export default function handler(request: Request): Response {
 Hono routes the HTTP side; the SSE response is the same `ReadableStream`. Returning a raw `Response` keeps full control over the stream (and sidesteps concurrent-write edge cases in stream helpers):
 
 ```typescript
-// src/index.ts
+// src/auth.ts
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 

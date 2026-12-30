@@ -31,7 +31,7 @@ Three rules that matter:
 **With auth.** Browsers can't set headers on a WebSocket, so authenticate with a `?token=` query param (verify it the same way as the [agent backend](agent-backend.md#functions-as-an-agent-backend-nextjs-and-similar-frameworks): `jwtVerify` against your JWKS) and refuse before upgrading:
 
 ```typescript
-// src/index.ts
+// src/auth.ts
 import { upgradeWebSocket } from "@neon/functions";
 
 const clients = new Set<WebSocket>();
@@ -63,7 +63,7 @@ export default async function handler(request: Request): Promise<Response> {
 **Hono.** Use `upgradeWebSocket` from `@neon/functions/hono` — the same primitive as Hono's own WebSocket helper, with no `ws` dependency and not the deprecated `@hono/node-ws`. Auth is ordinary middleware; gate upgrade requests before `next()`:
 
 ```typescript
-// src/index.ts
+// src/auth.ts
 import { Hono } from "hono";
 import { upgradeWebSocket } from "@neon/functions/hono";
 

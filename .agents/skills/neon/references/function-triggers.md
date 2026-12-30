@@ -9,7 +9,7 @@ import { defineConfig } from "@neon/config/v1";
 
 export default defineConfig({
   functions: {
-    ingest: { name: "Object ingest", source: "src/index.ts" },
+    ingest: { name: "Object ingest", source: "src/auth.ts" },
     cron: { name: "Cron", source: "src/cron.ts" },
   },
   buckets: { assets: { access: "public_read" } },
