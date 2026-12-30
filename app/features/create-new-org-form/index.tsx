@@ -5,7 +5,7 @@ import {Field, FieldDescription, FieldLabel} from "@ui-sdk/react/field";
 import {Input} from "@ui-sdk/react/input";
 import {SubmitEventHandler, useState} from "react";
 import {
-    FileInput, FileInputDropzone, FileInputOptions,
+    FileInput, FileInputDropzone, FileInputOptions, FileInputTrigger,
 } from "@ui-sdk/react/file-input";
 import {faker} from "@faker-js/faker";
 import {Button} from "@ui-sdk/react/button";
@@ -19,7 +19,6 @@ import {
 
 export default function CreateNewOrgForm() {
     const createOrg = useCreateOrganization(authClient);
-    const [defaultLogo] = useState<File[]>();
     const [preview, setPreview] = useState("/vercel.svg");
     const defaultWorkspaceName = faker.internet.domainWord();
 
@@ -28,11 +27,12 @@ export default function CreateNewOrgForm() {
         const data = new FormData(event.target);
         const name = data.get("name")?.toString();
         if (!name) {
-            throw new Error("")
+            throw new Error("No name provided")
         }
 
         await createOrg.mutateAsync({
             name,
+            logo: preview,
         })
     }
 
@@ -58,31 +58,35 @@ export default function CreateNewOrgForm() {
                 <FieldDescription>
                     You can change this later in settings.
                 </FieldDescription>
-                <FileInput defaultValue={defaultLogo} onValueChange={onValueChange}>
+                <FileInput onValueChange={onValueChange}>
                     {
                         () => {
-
                             return (
-
-                                <FileInputDropzone>
-                                    <ImageCropper aria-label="Cover photo"
-                                                  className="w-25"
+                                <FileInputTrigger render={<FileInputDropzone/>}>
+                                    <ImageCropper aria-label="Workspace logo"
+                                                  className="size-32"
+                                                  shape="rectangle"
                                                   minWidth={50}
                                                   minHeight={50}
-                                                  shape="circle"
                                                   src={preview}
                                                   aspectRatio={1}>
                                         <ImageCropperViewport>
-                                            <ImageCropperImage width={50} height={50} alt="Your cover photo"/>
-                                            <ImageCropperSelection/>
-                                            <ImageCropperHandle position="n"/>
-                                            <ImageCropperHandle position="e"/>
-                                            <ImageCropperHandle position="w"/>
-                                            <ImageCropperHandle position="s"/>
+                                            <ImageCropperImage className="size-full" alt="Your workspace logo"/>
+                                            <div className="opacity-50 hover:opacity-100 transition-all">
+                                                <ImageCropperSelection/>
+                                                <ImageCropperHandle position="ne"/>
+                                                <ImageCropperHandle position="nw"/>
+                                                <ImageCropperHandle position="sw"/>
+                                                <ImageCropperHandle position="se"/>
+                                                <ImageCropperHandle position="n"/>
+                                                <ImageCropperHandle position="e"/>
+                                                <ImageCropperHandle position="w"/>
+                                                <ImageCropperHandle position="s"/>
+                                            </div>
 
                                         </ImageCropperViewport>
                                     </ImageCropper>
-                                </FileInputDropzone>
+                                </FileInputTrigger>
                             )
                         }
                     }

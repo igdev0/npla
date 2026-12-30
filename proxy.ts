@@ -1,8 +1,10 @@
 import {NextRequest, NextResponse} from "next/server";
 import {rootDomain} from "@/lib/vars";
+import {authClient} from "@/lib/auth/client";
 
 function extractSubdomain(request: NextRequest): string | null {
     const url = request.url;
+
     const host = request.headers.get('host') || '';
     const hostname = host.split(':')[0];
     // Local development environment
@@ -48,12 +50,27 @@ export async function proxy(request: NextRequest) {
                 defaultPathname = '/sign-in'
             }
 
+            if(subdomain === 'auth') {
+
+            }
+
             return NextResponse.rewrite(new URL(`/${subdomain}${defaultPathname}`, request.url))
         }
 
         // Block access to admin page from subdomains
         if (pathname.startsWith('/admin')) {
             return NextResponse.redirect(new URL('/', request.url));
+        }
+
+
+        if (pathname.startsWith("/init-workspace")) {
+            // const session = await authClient.getSession();
+            const org = await authClient.organization.getOrganization({});
+            if (org) {
+                return NextResponse.rewrite(new URL("/settings/workspace"));
+            }
+
+            return NextResponse.next();
         }
 
         // For the root path on a subdomain, rewrite to the subdomain page

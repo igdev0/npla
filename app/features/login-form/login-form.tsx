@@ -4,7 +4,7 @@ import {Input} from "@ui-sdk/react/input";
 import {Button} from "@ui-sdk/react/button";
 import {Checkbox, CheckboxIndicator} from "@ui-sdk/react/checkbox";
 import Link from "next/link";
-import {useSession, useSignInSocial} from "@better-auth-ui/react";
+import {useSignInSocial} from "@better-auth-ui/react";
 import {authClient} from "@/lib/auth/client";
 import useLoginForm from "@/app/features/login-form/use-login-form";
 import {Panel, PanelDescription, PanelTitle} from "@/lib/ui/panel/parts";
@@ -16,17 +16,16 @@ import {useActiveOrganization} from "@better-auth-ui/react/plugins/organization"
 
 export default function LoginForm() {
     const loginForm = useLoginForm();
-    const session = useSession(authClient);
     const activeOrganization = useActiveOrganization(authClient);
     const router = useRouter();
 
     const signInSocial = useSignInSocial(authClient, {
         async onSuccess(event) {
-            const {data} = await session.refetch();
-            const org = await activeOrganization.refetch()
-            if (event.redirect) {
-                const href = urls.tenant(data?.user.name ?? "");
-                router.replace(href);
+            const activeOrg = await activeOrganization.refetch()
+            if (activeOrg.data && event.redirect) {
+                router.replace(urls.tenant(activeOrg.data.slug));
+            } else {
+                router.replace(urls.auth('init-workspace'));
             }
         }
     });
@@ -53,6 +52,7 @@ export default function LoginForm() {
             </Field>
             <Field name="password">
                 <FieldLabel>Password</FieldLabel>
+                <FieldDescription>Make it secure </FieldDescription>
                 <PasswordInput>
                     <PasswordInputControl placeholder="*************"/>
                     <PasswordInputToggle aria-label="Show password">
@@ -65,7 +65,6 @@ export default function LoginForm() {
                         }
                     </PasswordInputToggle>
                 </PasswordInput>
-                <FieldDescription>Make it secure </FieldDescription>
             </Field>
             <Field name="rememberMe">
                 <FieldLabel><Checkbox><CheckboxIndicator/></Checkbox> Remember me</FieldLabel>
