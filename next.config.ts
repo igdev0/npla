@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   allowedDevOrigins: [rootOrigin, `*.${rootOrigin}`],
+  crossOrigin: "use-credentials",
   turbopack: {
     rules: {
       "*.css": {

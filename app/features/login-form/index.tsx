@@ -10,19 +10,23 @@ import useLoginForm from "@/app/features/login-form/use-login-form";
 import {Panel, PanelDescription, PanelTitle} from "@/lib/ui/panel/parts";
 import {PasswordInput, PasswordInputControl, PasswordInputToggle} from "@ui-sdk/react/password-input";
 import {EyeIcon, EyeOffIcon} from "lucide-react";
-import {permanentRedirect} from "next/navigation";
 import {urls} from "@/lib/urls";
+import {useRouter} from "next/navigation";
+import {useActiveOrganization} from "@better-auth-ui/react/plugins/organization";
 
 export default function LoginForm() {
     const loginForm = useLoginForm();
     const session = useSession(authClient);
+    const activeOrganization = useActiveOrganization(authClient);
+    const router = useRouter();
+
     const signInSocial = useSignInSocial(authClient, {
         async onSuccess(event) {
             const {data} = await session.refetch();
-
+            const org = await activeOrganization.refetch()
             if (event.redirect) {
                 const href = urls.tenant(data?.user.name ?? "");
-                permanentRedirect(href, "replace")
+                router.replace(href);
             }
         }
     });
