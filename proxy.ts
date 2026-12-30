@@ -5,7 +5,6 @@ function extractSubdomain(request: NextRequest): string | null {
     const url = request.url;
     const host = request.headers.get('host') || '';
     const hostname = host.split(':')[0];
-
     // Local development environment
     if (url.includes('localhost') || url.includes('127.0.0.1')) {
         // Try to extract subdomain from the full URL
@@ -13,9 +12,8 @@ function extractSubdomain(request: NextRequest): string | null {
         if (fullUrlMatch && fullUrlMatch[1]) {
             return fullUrlMatch[1];
         }
-
         // Fallback to host header approach
-        if (hostname.includes('.localhost')) {
+        if (hostname.includes(`.${rootDomain.split(":")[0]}`)) {
             return hostname.split('.')[0];
         }
 
@@ -41,14 +39,12 @@ function extractSubdomain(request: NextRequest): string | null {
 }
 
 export async function proxy(request: NextRequest) {
-    const { pathname } = request.nextUrl;
+    const {pathname} = request.nextUrl;
     const subdomain = extractSubdomain(request);
-
     if (subdomain) {
-
-        if(['auth', 'app'].includes(subdomain)) {
+        if (['auth', 'app'].includes(subdomain)) {
             let defaultPathname = pathname;
-            if(!(defaultPathname.length-1) && subdomain === 'auth') {
+            if (!(defaultPathname.length - 1) && subdomain === 'auth') {
                 defaultPathname = '/sign-in'
             }
 

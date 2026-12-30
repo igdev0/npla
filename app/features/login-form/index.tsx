@@ -10,6 +10,8 @@ import {useSignInSocial} from "@better-auth-ui/react";
 import {authClient} from "@/lib/auth/client";
 import useLoginForm from "@/app/features/login-form/use-login-form";
 import {Panel, PanelDescription, PanelTitle} from "@/lib/ui/panel/parts";
+import {PasswordInput, PasswordInputControl, PasswordInputToggle} from "@ui-sdk/react/password-input";
+import {EyeIcon, EyeOffIcon} from "lucide-react";
 
 export default function LoginForm() {
     const loginForm = useLoginForm();
@@ -37,7 +39,18 @@ export default function LoginForm() {
             </Field>
             <Field name="password">
                 <FieldLabel>Password</FieldLabel>
-                <Input type="password" placeholder="*********" required/>
+                <PasswordInput>
+                    <PasswordInputControl placeholder="*************"/>
+                    <PasswordInputToggle aria-label="Show password">
+                        {(state) =>
+                            state.visible ? (
+                                <EyeOffIcon aria-hidden="true" />
+                            ) : (
+                                <EyeIcon aria-hidden="true" />
+                            )
+                        }
+                    </PasswordInputToggle>
+                </PasswordInput>
                 <FieldDescription>Make it secure </FieldDescription>
             </Field>
             <Field name="rememberMe">
@@ -55,10 +68,10 @@ export default function LoginForm() {
                 href={createHref("/auth/reset-password")}>Reset password</Link></p>
             <p className="text-(--ui-muted-foreground) text-center">Or</p>
             <Button type="button" onClick={() => signInSocial.mutateAsync({provider: "google"})}>
-                Google
+                Sign in with Google
             </Button>
             <Button type="button" onClick={() => signInSocial.mutateAsync({provider: "github"})}>
-                Github
+                Sign in with Github
             </Button>
         </form>
     )
