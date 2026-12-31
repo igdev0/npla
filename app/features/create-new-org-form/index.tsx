@@ -93,7 +93,7 @@ export default function CreateNewOrgForm() {
                 </FileInput>
             </Field>
             <div data-slot="button-group">
-                <Button>
+                <Button type="submit">
                     Submit
                 </Button>
                 <Button>

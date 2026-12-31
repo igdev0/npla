@@ -220,8 +220,8 @@ Create a Neon branch any time you would create a git branch. Use the following c
 - `neon diff` — Shows the schema diff between the child branch and its parent. Run this to see what changes have been made to the schema since the last branch was created and before you commit your changes.
 
 ```bash
-neon link                     # once; also pulls the linked branch'setup-workspace env
-neon checkout dev-add-search --create  # per feature; also pulls the branch'setup-workspace env
+neon link                     # once; also pulls the linked branch'workspace env
+neon checkout dev-add-search --create  # per feature; also pulls the branch'workspace env
 ```
 
 Because `link` and `checkout` pull env by default, the branch's `DATABASE_URL` lands in your local env file automatically — build against it, then `checkout` the next branch and repeat. As the agent, drive this loop yourself: run `checkout` between tasks.

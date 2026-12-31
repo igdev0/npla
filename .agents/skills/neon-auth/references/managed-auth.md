@@ -161,7 +161,7 @@ import { Toaster } from "@/components/ui/sonner";
 <QueryClientProvider client={queryClient}>
   <AuthProvider
     authClient={authClient}
-    emailAndPassword={{ requireEmailVerification: false }} // match the branch'setup-workspace "Verify email at signup"
+    emailAndPassword={{ requireEmailVerification: false }} // match the branch'workspace "Verify email at signup"
     navigate={({ to, replace }) => {
       const path = getSafeRedirectTo(to, window.location.origin);
       const target = path.startsWith("//") ? "/" : path;

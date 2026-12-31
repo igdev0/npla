@@ -1,7 +1,7 @@
 import {NextRequest, NextResponse} from "next/server";
 import extractSubdomain from "@/lib/helpers/extract-subdomain";
 import authProxy from "@/app/(identity)/proxy";
-import workspaceProxy from "@/app/(platform)/setup-workspace/proxy";
+import workspaceProxy from "@/app/(platform)/workspace/proxy";
 
 const KNOWN_SUBDOMAINS = {
     auth: "auth",

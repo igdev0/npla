@@ -12,7 +12,7 @@ metadata:
 If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or, after the user confirms, install it with:
 
 ```bash
-neon skills -setup-workspace neon -y
+neon skills -workspace neon -y
 ```
 
 # Neon Realtime
@@ -62,7 +62,7 @@ const rawMessagesQuery = (userId: string, channelId: number) => rawSql<Message>(
     [userId, channelId]
   )
 
-// The id of the transaction that made the change, read in the write'setup-workspace own RETURNING
+// The id of the transaction that made the change, read in the write'workspace own RETURNING
 const txid = sql<string>`pg_current_xact_id()::text`
 
 const app = new Hono()
@@ -74,7 +74,7 @@ const app = new Hono()
   .post("/api/v1/messages", async (c) => {
     const user = await requireUser(c)
     const { id, channelId, body } = await c.req.json<{ id: string; channelId: number; body: string }>() // validate input
-    // One statement. The membership row supplies channel_id and author_id, so only a member'setup-workspace message is inserted.
+    // One statement. The membership row supplies channel_id and author_id, so only a member'workspace message is inserted.
     // List every column in table order, alias each sql field, and cast untyped params (they resolve to text)
     const [sent] = await db.insert(messages).select(
       db.select({

@@ -5,7 +5,7 @@ export default function SubDomainPage() {
     const {subdomain} = useParams<{subdomain: string}>();
     return (
         <div>
-            <h1>Hello from {subdomain}</h1>
+            <h1>Hello {subdomain}</h1>
         </div>
     )
 }

@@ -110,7 +110,7 @@ import { createMcpAuth } from "@neon/oauth/mcp";
 import { honoMcp, type McpAuthVariables } from "@neon/oauth/mcp/hono";
 
 const mcpAuth = createMcpAuth({
-  baseUrl: process.env.NEON_AUTH_BASE_URL!, // the branch'setup-workspace Auth URL
+  baseUrl: process.env.NEON_AUTH_BASE_URL!, // the branch'workspace Auth URL
   resource: process.env.MCP_RESOURCE!, // exactly the --mcp-resource value
 });
 
