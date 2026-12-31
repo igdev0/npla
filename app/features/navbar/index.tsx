@@ -8,8 +8,10 @@ import Link from "next/link";
 import {urls} from "@/lib/urls";
 import {useSession, useSignOut} from "@better-auth-ui/react";
 import {authClient} from "@/lib/auth/client";
-import {Button} from "@ui-sdk/react/button";
 import {useRouter} from "next/navigation";
+import {Avatar, AvatarImage} from "@ui-sdk/react/avatar";
+import {Menu, MenuContent, MenuItem, MenuItemIcon, MenuTrigger} from "@ui-sdk/react/menu";
+import {LogOutIcon} from "lucide-react";
 
 export default function Navbar() {
     const session = useSession(authClient);
@@ -39,7 +41,19 @@ export default function Navbar() {
                     </NavigationMenuItem>
                     {
                         session.data?.user ? (
-                            <Button onClick={handleSignOut}>Logout</Button>
+                            <>
+                                <Menu>
+                                    <MenuTrigger render={<Avatar className="rounded-full"/>}>
+                                        <AvatarImage src={session.data.user?.image ?? ""}/>
+                                    </MenuTrigger>
+                                    <MenuContent align="end">
+                                        <MenuItem value="logout" onClick={handleSignOut}>
+                                            <MenuItemIcon><LogOutIcon/></MenuItemIcon>
+                                            Sign out
+                                        </MenuItem>
+                                    </MenuContent>
+                                </Menu>
+                            </>
                         ) : <>
                             <NavigationMenuItem>
                                 <NavigationMenuLink render={<Link href={urls.auth("sign-up")}/>}>
