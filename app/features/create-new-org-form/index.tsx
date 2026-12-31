@@ -18,7 +18,6 @@ import {
 } from "@ui-sdk/react/image-cropper";
 import {useRouter} from "next/navigation";
 import {urls} from "@/lib/urls";
-import {LoadingIcon} from "next/dist/next-devtools/dev-overlay/icons/loading-icon";
 import {RectangleCircle} from "lucide-react";
 
 export default function CreateNewOrgForm() {
