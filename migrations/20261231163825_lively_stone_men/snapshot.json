@@ -1,0 +1,183 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "edcd1fb8-0425-4953-b526-5f48a30cc94d",
+  "prevIds": [
+    "81de9340-b6b8-4860-b62c-a0fc6ed43773"
+  ],
+  "footprints": [
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user_preference",
+        "userId"
+      ],
+      "writes": [
+        "s|col|public.user_preference.userId",
+        "n|col|public.user_preference.userId",
+        "s|col|public.user_preference.user_id",
+        "n|col|public.user_preference.user_id"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user_preference",
+        "activeOrg"
+      ],
+      "writes": [
+        "s|col|public.user_preference.activeOrg",
+        "n|col|public.user_preference.activeOrg",
+        "s|col|public.user_preference.active_org_id",
+        "n|col|public.user_preference.active_org_id"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user_preference",
+        "updatedAt"
+      ],
+      "writes": [
+        "s|col|public.user_preference.updatedAt",
+        "n|col|public.user_preference.updatedAt",
+        "s|col|public.user_preference.updated_at",
+        "n|col|public.user_preference.updated_at"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user_preference",
+        "id"
+      ],
+      "writes": [
+        "s|col|public.user_preference.id",
+        "n|col|public.user_preference.id",
+        "e|col|public.user_preference.id"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_pk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_preference"
+      ],
+      "writes": [
+        "s|pk|public.user_preference",
+        "n|pk|public.user_preference",
+        "e|pk|public.user_preference",
+        "n|con|public.user_preference.user_preference_pkey",
+        "n|rel|public.user_preference_pkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public",
+        "n|col|public.user_preference.id"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user_preference",
+        "active_org_id"
+      ],
+      "writes": [
+        "s|colprop|public.user_preference.active_org_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public",
+        "n|col|public.user_preference.active_org_id"
+      ],
+      "sqlHash": "1755c49bbd7ee64b"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"user_preference\",\"userId\"]",
+      "set": {
+        "name": "user_id"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"user_preference\",\"activeOrg\"]",
+      "set": {
+        "name": "active_org_id"
+      }
+    },
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"user_preference\",\"updatedAt\"]",
+      "set": {
+        "name": "updated_at"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_preference",
+        "name": "id",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_preference",
+        "name": "user_preference_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"user_preference\",\"active_org_id\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}

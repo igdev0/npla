@@ -1,0 +1,92 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "508d1705-cb1d-40ff-9c49-115673a1dbb0",
+  "prevIds": [
+    "edcd1fb8-0425-4953-b526-5f48a30cc94d"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user_preference",
+        "active_org_id"
+      ],
+      "writes": [
+        "s|colprop|public.user_preference.active_org_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public",
+        "n|col|public.user_preference.active_org_id"
+      ],
+      "sqlHash": "a02014101a41659b"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user_preference",
+        "theme"
+      ],
+      "writes": [
+        "s|colprop|public.user_preference.theme.notNull",
+        "s|colprop|public.user_preference.theme.default"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public",
+        "n|col|public.user_preference.theme"
+      ],
+      "sqlHash": "a50b305daf8bd409"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user_preference",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|public.user_preference.id.default",
+        "s|colprop|public.user_preference.id.type"
+      ],
+      "reads": [
+        "n|tbl|public.user_preference",
+        "n|sch|public",
+        "n|col|public.user_preference.id"
+      ],
+      "sqlHash": "1894cb755171133c"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"user_preference\",\"active_org_id\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"user_preference\",\"theme\"]",
+      "set": {
+        "notNull": false,
+        "default": "'system'"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"user_preference\",\"id\"]",
+      "set": {
+        "type": "uuid",
+        "default": "gen_random_uuid()"
+      }
+    }
+  ]
+}

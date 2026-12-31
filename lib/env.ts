@@ -16,7 +16,8 @@ const env = createEnv({
         NEXT_PUBLIC_NODE_ENV: z.string()
     },
     runtimeEnv: {
-        NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV,
+        NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV??"development",
+        NODE_ENV: process.env.NODE_ENV??"development",
         BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
         GITHUB_CLIENT_ID: process.env.GITHUB_CLIENT_ID,
         GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
@@ -24,7 +25,6 @@ const env = createEnv({
         GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
         NEXT_PUBLIC_ROOT_DOMAIN: process.env.NEXT_PUBLIC_ROOT_DOMAIN,
         DATABASE_URL: process.env.DATABASE_URL,
-        NODE_ENV: process.env.NODE_ENV,
     },
 
 });

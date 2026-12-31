@@ -1,4 +1,4 @@
-import env from "@/lib/env";
+import env from "./env";
 
 export const protocol =
     process.env.NODE_ENV === 'production' ? 'https' : 'http';
