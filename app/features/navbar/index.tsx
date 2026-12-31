@@ -30,6 +30,11 @@ export default function Navbar() {
                 </Link>
                 <NavigationMenuList>
                     <NavigationMenuItem>
+                        <NavigationMenuLink render={<Link href={urls.marketing("/home")}/>}>
+                            Home
+                        </NavigationMenuLink>
+                    </NavigationMenuItem>
+                    <NavigationMenuItem>
                         <NavigationMenuLink render={<Link href={urls.marketing("/about")}/>}>
                             About
                         </NavigationMenuLink>

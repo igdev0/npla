@@ -2,8 +2,7 @@ import {betterAuth} from "better-auth";
 import {drizzleAdapter} from "@better-auth/drizzle-adapter/relations-v2";
 import db from "../db/db";
 import env from "@/lib/env";
-
-import * as authSchema from "@/lib/db/schema/auth"
+import * as authSchema from '../db/schema/auth'
 import {admin, organization} from "better-auth/plugins";
 import {nextCookies} from "better-auth/next-js";
 import {protocol} from "@/lib/vars";
