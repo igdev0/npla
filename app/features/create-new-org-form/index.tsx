@@ -2,7 +2,7 @@
 import {useCreateOrganization, useSetActiveOrganization} from "@better-auth-ui/react/plugins/organization";
 import {authClient} from "@/lib/auth/client";
 import {Field, FieldDescription, FieldLabel} from "@ui-sdk/react/field";
-import {Input} from "@ui-sdk/react/input";
+import {Input, InputGroup} from "@ui-sdk/react/input";
 import {SubmitEventHandler, useState} from "react";
 import {
     FileInput, FileInputDropzone, FileInputOptions, FileInputTrigger,
@@ -18,12 +18,14 @@ import {
 } from "@ui-sdk/react/image-cropper";
 import {useRouter} from "next/navigation";
 import {urls} from "@/lib/urls";
+import {LoadingIcon} from "next/dist/next-devtools/dev-overlay/icons/loading-icon";
+import {RectangleCircle} from "lucide-react";
 
 export default function CreateNewOrgForm() {
     const createOrg = useCreateOrganization(authClient);
     const activateOrg = useSetActiveOrganization(authClient);
     const [preview, setPreview] = useState("/vercel.svg");
-    const [defaultWorkspaceName] = useState(() => faker.internet.domainWord());
+    const [defaultWorkspaceName, setWorkspaceName] = useState(() => faker.internet.domainWord());
     const router = useRouter();
     const onSubmit: SubmitEventHandler = async (event) => {
         event.preventDefault();
@@ -43,6 +45,10 @@ export default function CreateNewOrgForm() {
         router.push(urls.tenant(org.slug));
     }
 
+    const generateWorkspaceName = () => {
+        setWorkspaceName(faker.internet.domainName())
+    }
+
     const onValueChange: FileInputOptions['onValueChange'] = (files) => {
         setPreview(URL.createObjectURL(files[0]));
     }
@@ -56,7 +62,12 @@ export default function CreateNewOrgForm() {
                 <FieldDescription>
                     This will be used as a subdomain in your URL
                 </FieldDescription>
-                <Input defaultValue={defaultWorkspaceName} type="text" placeholder="e.g: google"/>
+                <InputGroup>
+                    <Input defaultValue={defaultWorkspaceName} type="text" placeholder="e.g: google"/>
+                    <Button onClick={generateWorkspaceName}>
+                        <RectangleCircle/>
+                    </Button>
+                </InputGroup>
             </Field>
             <Field name="logo">
                 <FieldLabel>
