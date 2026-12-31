@@ -8,7 +8,6 @@ import {nextCookies} from "better-auth/next-js";
 import {protocol} from "../vars";
 import {userPreference} from "../db/schema/user-preference";
 import {eq} from "drizzle-orm";
-import {headers} from "next/headers";
 
 const SESSION_MAX_AGE_SECONDS = 8 * 60 * 60;
 
@@ -83,12 +82,11 @@ const auth = betterAuth({
                         where: {userId: session.userId},
                         columns: {activeOrgId: true}
                     })
-                    if (result?.activeOrgId) {
-                        await auth.api.setActiveOrganization({
-                            headers: await headers(),
-                            body: {organizationId: result.activeOrgId}
-                        })
-                    }
+                    if (!result?.activeOrgId) return;
+
+                    await db.update(authSchema.session)
+                        .set({activeOrganizationId: result.activeOrgId})
+                        .where(eq(authSchema.session.id, session.id));
                 }
             }
         }

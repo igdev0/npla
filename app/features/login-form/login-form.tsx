@@ -11,31 +11,15 @@ import {Panel, PanelDescription, PanelTitle} from "@/lib/ui/panel/parts";
 import {PasswordInput, PasswordInputControl, PasswordInputToggle} from "@ui-sdk/react/password-input";
 import {EyeIcon, EyeOffIcon} from "lucide-react";
 import {urls} from "@/lib/urls";
-import {useRouter} from "next/navigation";
-import {useActiveOrganization} from "@better-auth-ui/react/plugins/organization";
 
 export default function LoginForm() {
     const loginForm = useLoginForm();
-    const activeOrganization = useActiveOrganization(authClient);
-    const router = useRouter();
-
-    const signInSocial = useSignInSocial(authClient, {
-        async onSuccess(event) {
-            const activeOrg = await activeOrganization.refetch();
-
-            if (activeOrg.data && event.redirect) {
-                router.replace(urls.tenant(activeOrg.data.slug));
-            } else {
-                router.replace(urls.auth('workspace'));
-            }
-        }
-    });
+    const signInSocial = useSignInSocial(authClient);
 
     return (
         <form className="w-full max-w-100 flex flex-col gap-3" onSubmit={loginForm.onSubmit}>
             {
                 loginForm.error && (
-
                     <Panel variant="error">
                         <PanelTitle>{loginForm.error.statusText}</PanelTitle>
                         <PanelDescription>

@@ -15,11 +15,10 @@ export default async function authProxy(request: NextRequest) {
     if (session?.user) {
         const org = await auth.api.getOrganization({
             headers: await headers(),
-            query: {organizationId: session.session.activeOrganizationId ?? undefined}
         });
         if (pathnameWithDefault.startsWith("/sign-in") || pathnameWithDefault.startsWith("/sign-up")) {
             if (org) {
-                return NextResponse.rewrite(new URL(`/workspace/${org.slug}`, request.url))
+                return NextResponse.rewrite(new URL(urls.tenant(org.slug)));
             }
             return NextResponse.redirect(new URL('/init-workspace', request.url))
         }
