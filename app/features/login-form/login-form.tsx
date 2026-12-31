@@ -25,7 +25,7 @@ export default function LoginForm() {
             if (activeOrg.data && event.redirect) {
                 router.replace(urls.tenant(activeOrg.data.slug));
             } else {
-                router.replace(urls.auth('init-workspace'));
+                router.replace(urls.auth('setup-workspace'));
             }
         }
     });

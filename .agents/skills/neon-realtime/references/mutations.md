@@ -67,7 +67,7 @@ export type MutationResponse =
   | { readonly kind: "committed"; readonly txid: string }
   | { readonly kind: "unchanged" }
 
-// The id of the transaction that made the change, read in the write'workspace own RETURNING
+// The id of the transaction that made the change, read in the write'setup-workspace own RETURNING
 const txid = sql<string>`pg_current_xact_id()::text`
 
 const mutationResponse = (row?: { txid: string }): MutationResponse =>
@@ -281,7 +281,7 @@ export type OptimisticMessage = Message & {
   readonly pending?: boolean;
 }
 
-// The server sets its own author and timestamp, but keeps the client'workspace id
+// The server sets its own author and timestamp, but keeps the client'setup-workspace id
 export function newMessage(channelId: number, authorId: string, body: string): Message {
   return { id: crypto.randomUUID(), channel_id: channelId, author_id: authorId, body, created_at: new Date() }
 }
@@ -297,7 +297,7 @@ export function applyMutation(
         return messages
       }
 
-      // Newest first, to match the query'workspace order
+      // Newest first, to match the query'setup-workspace order
       return [{ ...mutation.message, pending: true }, ...messages]
     case "edit":
       return messages.map((message) =>

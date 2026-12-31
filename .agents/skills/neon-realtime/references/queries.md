@@ -133,7 +133,7 @@ import { Pool } from "pg"
 import * as schema from "./schema"
 
 const pool = new Pool({
-  // Neon URLs say sslmode=require. Asking pg for verify-full keeps today'workspace checks and skips its warning
+  // Neon URLs say sslmode=require. Asking pg for verify-full keeps today'setup-workspace checks and skips its warning
   connectionString: process.env.DATABASE_URL!.replace("sslmode=require", "sslmode=verify-full")
 })
 export const db = drizzle(pool, { schema })

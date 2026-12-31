@@ -5,7 +5,7 @@
 The `functions` block from [Setup](../SKILL.md#setup) is part of `neon.ts`, Neon's infrastructure-as-code file — one TypeScript file declares every function (its `source`, display `name`, and `env`) alongside any other branch services, in version control (see the `neon` skill for the full reference). Treat it like Terraform for your branch:
 
 ```bash
-neon config status   # print the branch'workspace live config (deployed functions)
+neon config status   # print the branch'setup-workspace live config (deployed functions)
 neon config plan     # dry-run diff of what apply would change
 neon config apply --env <file>  # bundle + deploy the declared functions  (neon deploy is an alias; pass --env when Function env reads process.env)
 ```

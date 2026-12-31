@@ -7,7 +7,7 @@ Before you run a command here with `-y` or `--yes`, a global install, or a confi
 First check whether the target skill is already installed and accessible (for example, it appears in the available skills list or its `SKILL.md` is present). If it is, use it directly. If it is not installed, install it with `neon skills`:
 
 ```bash
-neon skills -workspace <skill-name>
+neon skills -setup-workspace <skill-name>
 ```
 
 Replace `<skill-name>` with the skill you need (for example, `neon-object-storage`, `neon-functions`, or `neon-ai-gateway`). Useful flags:
@@ -19,7 +19,7 @@ Replace `<skill-name>` with the skill you need (for example, `neon-object-storag
 For example, to install the object storage skill globally for a specific agent without prompts:
 
 ```bash
-neon skills -workspace neon-object-storage --global -y --agent <agent-name>
+neon skills -setup-workspace neon-object-storage --global -y --agent <agent-name>
 ```
 
 If the Neon CLI is not available, you can visit https://neon.com/.well-known/agent-skills for a registry of all available Neon skills and fetch them manually.
@@ -97,13 +97,13 @@ For full MCP server installation options, see https://neon.com/docs/ai/connect-m
 ### 3. Install Neon Agent Skills
 
 ```bash
-neon skills -workspace neon --agent cursor -y
+neon skills -setup-workspace neon --agent cursor -y
 ```
 
 To install a specific skill only:
 
 ```bash
-neon skills -workspace <skill-name> --agent cursor -y
+neon skills -setup-workspace <skill-name> --agent cursor -y
 ```
 
 Useful flags: `--global`, `-y`, `--agent <agent-name>`. Interactive `neon skills` with no flags prompts.

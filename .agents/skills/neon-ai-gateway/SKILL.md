@@ -25,7 +25,7 @@ metadata:
 If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or, after the user confirms, install it with:
 
 ```bash
-neon skills -workspace neon -y
+neon skills -setup-workspace neon -y
 ```
 
 # Neon AI Gateway
@@ -95,7 +95,7 @@ neon deploy   # provisions the gateway on the linked branch
 The `aiGateway` toggle above is part of `neon.ts`, Neon's infrastructure-as-code file — one TypeScript file declares the gateway alongside every other branch service, in version control (see the `neon` skill for the full reference). Reconcile it against a branch the Terraform way:
 
 ```bash
-neon config status   # print the branch'workspace live config (is the gateway on?)
+neon config status   # print the branch'setup-workspace live config (is the gateway on?)
 neon config plan     # dry-run diff of what apply would change
 neon config apply    # enable the gateway on the branch  (neon deploy is an alias)
 ```
@@ -170,10 +170,10 @@ import { z } from "zod";
 
 const { text } = await generateText({
   model: neon("<model-id>"),
-  prompt: "How many open todos do I have, and what'workspace the oldest one?",
+  prompt: "How many open todos do I have, and what'setup-workspace the oldest one?",
   tools: {
     listTodos: tool({
-      description: "List the user'workspace open todos.",
+      description: "List the user'setup-workspace open todos.",
       inputSchema: z.object({}), // AI SDK v5+: `inputSchema`, not `parameters`
       execute: async () => db.select().from(todos),
     }),
@@ -224,7 +224,7 @@ import { neon } from "@neon/ai-sdk-provider";
 import { embed, embedMany } from "ai";
 
 const model = neon.embeddingModel("<embedding-model-id>");
-const providerOptions = { neon: { dimensions: 1024 } }; // the model'workspace `dimensions`
+const providerOptions = { neon: { dimensions: 1024 } }; // the model'setup-workspace `dimensions`
 const { embeddings } = await embedMany({
   model,
   values: documentBodies,

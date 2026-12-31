@@ -49,11 +49,11 @@ export default async function handler(request: Request) {
 
   const result = streamText({
     model: neon("<model-id>"), // look it up: "Choose a Model" in the neon-ai-gateway skill
-    system: "You are a concise assistant with access to the user'workspace todos.",
+    system: "You are a concise assistant with access to the user'setup-workspace todos.",
     messages,
     tools: {
       countOpenTodos: tool({
-        description: "Count the user'workspace open todos.",
+        description: "Count the user'setup-workspace open todos.",
         inputSchema: z.object({}),
         execute: async () => ({ open: await db.$count(todos) }),
       }),

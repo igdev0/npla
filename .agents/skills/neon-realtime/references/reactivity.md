@@ -197,7 +197,7 @@ function useSealedQuery(channelId: number): SealedChannel | undefined {
     }
   }, [channelId])
 
-  // Never hand the previous channel'workspace sealed query to the new channel
+  // Never hand the previous channel'setup-workspace sealed query to the new channel
   return sealed?.channelId === channelId ? sealed : undefined
 }
 

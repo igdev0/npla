@@ -1,49 +1,30 @@
 import {NextRequest, NextResponse} from "next/server";
-import {authClient} from "@/lib/auth/client";
 import extractSubdomain from "@/lib/helpers/extract-subdomain";
+import authProxy from "@/app/(identity)/proxy";
+import workspaceProxy from "@/app/(platform)/setup-workspace/proxy";
+
+const KNOWN_SUBDOMAINS = {
+    auth: "auth",
+    admin: "admin",
+    settings: "settings",
+} as const;
+
+export type KnownSubdomainType = typeof KNOWN_SUBDOMAINS[keyof typeof KNOWN_SUBDOMAINS];
 
 
 export async function proxy(request: NextRequest) {
-    const {pathname} = request.nextUrl;
     const subdomain = extractSubdomain(request);
-    if (subdomain) {
-        if (['auth', 'app'].includes(subdomain)) {
-            let defaultPathname = pathname;
-            if (!(defaultPathname.length - 1) && subdomain === 'auth') {
-                defaultPathname = '/sign-in'
-            }
 
-            if (subdomain === 'auth') {
-
-            }
-
-            return NextResponse.rewrite(new URL(`/${subdomain}${defaultPathname}`, request.url))
-        }
-
-        // Block access to admin page from subdomains
-        if (pathname.startsWith('/admin')) {
-            return NextResponse.redirect(new URL('/', request.url));
-        }
-
-
-        if (pathname.startsWith("/init-workspace")) {
-            // const session = await authClient.getSession();
-            const org = await authClient.organization.getOrganization({});
-            if (org) {
-                return NextResponse.rewrite(new URL("/settings/workspace"));
-            }
-
-            return NextResponse.next();
-        }
-
-        // For the root path on a subdomain, rewrite to the subdomain page
-        if (pathname === '/') {
-            return NextResponse.rewrite(new URL(`/workspace/${subdomain}`, request.url));
-        }
+    if(!subdomain) {
+        return NextResponse.next();
     }
 
-    // On the root domain, allow normal access
-    return NextResponse.next();
+    switch (subdomain) {
+        case "auth":
+            return authProxy(request);
+        default:
+            return workspaceProxy(request, "org-slug")
+    }
 }
 
 export const config = {

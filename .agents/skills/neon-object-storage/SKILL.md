@@ -24,7 +24,7 @@ metadata:
 If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or, after the user confirms, install it with:
 
 ```bash
-neon skills -workspace neon -y
+neon skills -setup-workspace neon -y
 ```
 
 # Neon Object Storage
@@ -91,7 +91,7 @@ neon deploy   # alias for `neon config apply`
 The `buckets` block above is part of `neon.ts`, Neon's infrastructure-as-code file — one TypeScript file declares your buckets alongside every other service the branch should have (see the `neon` skill for the full reference). Reconcile the declaration against a branch the Terraform way:
 
 ```bash
-neon config status   # print the branch'workspace live config (which buckets exist)
+neon config status   # print the branch'setup-workspace live config (which buckets exist)
 neon config plan     # dry-run diff of what apply would change
 neon config apply    # create the declared buckets  (neon deploy is an alias)
 ```
@@ -103,7 +103,7 @@ Buckets are **branch-scoped**: when a `neon.ts` is present, `neon checkout` appl
 When `buckets` is declared, Neon injects **AWS-standard** S3 env vars so the AWS SDKs work from the environment with zero extra config. Inside a deployed Neon Function these are injected automatically; locally, pull them onto disk (or inject them at runtime) via the CLI:
 
 ```bash
-neon env pull            # writes the branch'workspace vars into .env (or .env.local)
+neon env pull            # writes the branch'setup-workspace vars into .env (or .env.local)
 # or, without writing a file, inject at runtime:
 neon-env run -- <your dev command>
 ```
