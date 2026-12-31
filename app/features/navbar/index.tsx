@@ -6,9 +6,20 @@ import {
 } from "@ui-sdk/react/navigation-menu";
 import Link from "next/link";
 import {urls} from "@/lib/urls";
+import {useSession, useSignOut} from "@better-auth-ui/react";
+import {authClient} from "@/lib/auth/client";
+import {Button} from "@ui-sdk/react/button";
+import {useRouter} from "next/navigation";
 
 export default function Navbar() {
+    const session = useSession(authClient);
+    const signOut = useSignOut(authClient);
+    const router = useRouter();
 
+    const handleSignOut = async () => {
+        await signOut.mutateAsync({})
+        router.push(urls.marketing());
+    }
     return (
         <NavigationMenu className="flex justify-between p-3">
             <div className="container">
@@ -26,16 +37,22 @@ export default function Navbar() {
                             Pricing
                         </NavigationMenuLink>
                     </NavigationMenuItem>
-                    <NavigationMenuItem>
-                        <NavigationMenuLink render={<Link href={urls.auth("sign-up")}/>}>
-                            Sign Up
-                        </NavigationMenuLink>
-                    </NavigationMenuItem>
-                    <NavigationMenuItem>
-                        <NavigationMenuLink render={<Link href={urls.auth("sign-in")}/>}>
-                            Sign In
-                        </NavigationMenuLink>
-                    </NavigationMenuItem>
+                    {
+                        session.data?.user ? (
+                            <Button onClick={handleSignOut}>Logout</Button>
+                        ) : <>
+                            <NavigationMenuItem>
+                                <NavigationMenuLink render={<Link href={urls.auth("sign-up")}/>}>
+                                    Sign Up
+                                </NavigationMenuLink>
+                            </NavigationMenuItem>
+                            <NavigationMenuItem>
+                                <NavigationMenuLink render={<Link href={urls.auth("sign-in")}/>}>
+                                    Sign In
+                                </NavigationMenuLink>
+                            </NavigationMenuItem>
+                        </>
+                    }
                 </NavigationMenuList>
             </div>
         </NavigationMenu>

@@ -21,13 +21,13 @@ export default function LoginForm() {
 
     const signInSocial = useSignInSocial(authClient, {
         async onSuccess(event) {
+            const activeOrg = await activeOrganization.refetch();
 
-            // const activeOrg = await activeOrganization.refetch()
-            // if (activeOrg.data && event.redirect) {
-            //     router.replace(urls.tenant(activeOrg.data.slug));
-            // } else {
-            //     router.replace(urls.auth('workspace'));
-            // }
+            if (activeOrg.data && event.redirect) {
+                router.replace(urls.tenant(activeOrg.data.slug));
+            } else {
+                router.replace(urls.auth('workspace'));
+            }
         }
     });
 
