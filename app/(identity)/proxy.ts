@@ -1,6 +1,7 @@
 import {NextRequest, NextResponse} from "next/server";
 import auth from "@/lib/auth/auth";
 import {headers} from "next/headers";
+import {urls} from "@/lib/urls";
 
 export default async function authProxy(request: NextRequest) {
     const {pathname} = request.nextUrl;
@@ -14,13 +15,15 @@ export default async function authProxy(request: NextRequest) {
     if (session?.user) {
         const org = await auth.api.getOrganization({headers: await headers()});
         if (pathnameWithDefault.startsWith("/sign-in") || pathnameWithDefault.startsWith("/sign-up")) {
-            const url = `/${org?.slug ? 'workspace' : 'auth'}/${org?.slug ?? "init-workspace"}`;
-            return NextResponse.rewrite(new URL(url, request.url))
+            if (org) {
+                return NextResponse.rewrite(new URL(`/workspace/${org.slug}`, request.url))
+            }
+            return NextResponse.redirect(new URL('/init-workspace', request.url))
         }
 
         if (pathnameWithDefault.startsWith("/init-workspace")) {
             if (org) {
-                return NextResponse.rewrite(new URL(`/settings/${org.slug}`));
+                return NextResponse.redirect(new URL(urls.tenant(org.slug)));
             }
         }
     }

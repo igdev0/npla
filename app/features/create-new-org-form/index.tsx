@@ -1,5 +1,5 @@
 "use client";
-import {useCreateOrganization} from "@better-auth-ui/react/plugins/organization";
+import {useCreateOrganization, useSetActiveOrganization} from "@better-auth-ui/react/plugins/organization";
 import {authClient} from "@/lib/auth/client";
 import {Field, FieldDescription, FieldLabel} from "@ui-sdk/react/field";
 import {Input} from "@ui-sdk/react/input";
@@ -19,6 +19,7 @@ import {
 
 export default function CreateNewOrgForm() {
     const createOrg = useCreateOrganization(authClient);
+    const activateOrg = useSetActiveOrganization(authClient);
     const [preview, setPreview] = useState("/vercel.svg");
     const defaultWorkspaceName = faker.internet.domainWord();
 
@@ -30,9 +31,12 @@ export default function CreateNewOrgForm() {
             throw new Error("No name provided")
         }
 
-        await createOrg.mutateAsync({
+        const org = await createOrg.mutateAsync({
             name,
             logo: preview,
+        })
+        await activateOrg.mutateAsync({
+            organizationId: org.id
         })
     }
 
