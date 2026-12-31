@@ -16,13 +16,15 @@ import {
     ImageCropperSelection,
     ImageCropperViewport
 } from "@ui-sdk/react/image-cropper";
+import {useRouter} from "next/navigation";
+import {urls} from "@/lib/urls";
 
 export default function CreateNewOrgForm() {
     const createOrg = useCreateOrganization(authClient);
     const activateOrg = useSetActiveOrganization(authClient);
     const [preview, setPreview] = useState("/vercel.svg");
     const defaultWorkspaceName = faker.internet.domainWord();
-
+    const router = useRouter();
     const onSubmit: SubmitEventHandler = async (event) => {
         event.preventDefault();
         const data = new FormData(event.target);
@@ -38,6 +40,7 @@ export default function CreateNewOrgForm() {
         await activateOrg.mutateAsync({
             organizationId: org.id
         })
+        router.push(urls.tenant(org.slug));
     }
 
     const onValueChange: FileInputOptions['onValueChange'] = (files) => {
