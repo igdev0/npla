@@ -23,7 +23,7 @@ export default function CreateNewOrgForm() {
     const createOrg = useCreateOrganization(authClient);
     const activateOrg = useSetActiveOrganization(authClient);
     const [preview, setPreview] = useState("/vercel.svg");
-    const defaultWorkspaceName = faker.internet.domainWord();
+    const [defaultWorkspaceName] = useState(() => faker.internet.domainWord());
     const router = useRouter();
     const onSubmit: SubmitEventHandler = async (event) => {
         event.preventDefault();
