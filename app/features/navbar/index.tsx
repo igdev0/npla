@@ -11,7 +11,7 @@ import {authClient} from "@/lib/auth/client";
 import {useRouter} from "next/navigation";
 import {Avatar, AvatarImage} from "@ui-sdk/react/avatar";
 import {Menu, MenuContent, MenuItem, MenuItemIcon, MenuTrigger} from "@ui-sdk/react/menu";
-import {LogOutIcon} from "lucide-react";
+import {GraphStarIcon, LogOutIcon} from "lucide-react";
 
 export default function Navbar() {
     const session = useSession(authClient);
@@ -25,8 +25,8 @@ export default function Navbar() {
     return (
         <NavigationMenu className="flex justify-between p-3">
             <div className="container">
-                <Link href={urls.marketing("/")}>
-                    <strong>N</strong>pla
+                <Link className="flex gap-2 no-underline" href={urls.marketing("/")}>
+                    <GraphStarIcon/> <span>Npla</span>
                 </Link>
                 <NavigationMenuList>
                     <NavigationMenuItem>
@@ -48,7 +48,7 @@ export default function Navbar() {
                         session.data?.user ? (
                             <>
                                 <Menu>
-                                    <MenuTrigger render={<Avatar className="rounded-full"/>}>
+                                    <MenuTrigger aria-label="Account Options" render={<Avatar className="rounded-full"/>}>
                                         <AvatarImage src={session.data.user?.image ?? ""}/>
                                     </MenuTrigger>
                                     <MenuContent align="end">
