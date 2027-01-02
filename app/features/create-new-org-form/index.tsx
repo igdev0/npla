@@ -79,7 +79,7 @@ export default function CreateNewOrgForm() {
                     {
                         () => {
                             return (
-                                <FileInputTrigger render={<FileInputDropzone/>}>
+                                <FileInputTrigger aria-label="Upload Logo" render={<FileInputDropzone/>}>
                                     <ImageCropper aria-label="Workspace logo"
                                                   className="size-32"
                                                   shape="rectangle"

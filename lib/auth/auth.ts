@@ -8,6 +8,7 @@ import {nextCookies} from "better-auth/next-js";
 import {protocol} from "../vars";
 import {userPreference} from "../db/schema/user-preference";
 import {eq} from "drizzle-orm";
+import sendEmail from "@/lib/email/send";
 
 const SESSION_MAX_AGE_SECONDS = 8 * 60 * 60;
 
@@ -72,6 +73,10 @@ const auth = betterAuth({
                         userId: data.id,
                         activeOrgId: null
                     });
+
+                    void sendEmail({
+                        to: data.email,
+                    })
                 }
             }
         },
