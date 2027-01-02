@@ -16,7 +16,7 @@ export async function proxy(request: NextRequest) {
     const subdomain = extractSubdomain(request);
 
     if(!subdomain) {
-        return NextResponse.next();
+        return NextResponse.rewrite(new URL('/home', request.url));
     }
 
     switch (subdomain) {

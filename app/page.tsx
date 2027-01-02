@@ -1,9 +1,4 @@
-import Navbar from "@/app/features/navbar";
-
-export default function Home() {
-    return (
-        <main>
-            <Navbar/>
-        </main>
-    );
+// This page is rewritten to /home
+export default function Page() {
+    return null
 }
